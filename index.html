@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NUS Class Finder</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">NUSMods v2</p>
+          <h1>NUS Class Finder</h1>
+          <p class="summary">
+            Filter NUS modules by class timing and prerequisite modules.
+          </p>
+        </div>
+      </header>
+
+      <section class="finder" aria-label="Class finder">
+        <form class="filters" id="filters">
+          <div class="filter-heading">
+            <h2>Filters</h2>
+            <p id="load-status" role="status">Loading module data...</p>
+          </div>
+
+          <label>
+            Academic year
+            <select id="academic-year" name="academicYear">
+              <option value="2025-2026">2025-2026</option>
+              <option value="2024-2025">2024-2025</option>
+              <option value="2023-2024">2023-2024</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Semester</legend>
+            <div class="segmented-control">
+              <label>
+                <input type="radio" name="semester" value="1" checked />
+                <span>Sem 1</span>
+              </label>
+              <label>
+                <input type="radio" name="semester" value="2" />
+                <span>Sem 2</span>
+              </label>
+              <label>
+                <input type="radio" name="semester" value="3" />
+                <span>ST 1</span>
+              </label>
+              <label>
+                <input type="radio" name="semester" value="4" />
+                <span>ST 2</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label>
+            Module code
+            <input
+              id="module-query"
+              name="moduleQuery"
+              type="search"
+              placeholder="CS / IS / ..."
+              autocomplete="off"
+            />
+          </label>
+
+          <fieldset>
+            <legend>Class timing</legend>
+            <label class="toggle">
+              <input id="late-only" name="lateOnly" type="checkbox" checked />
+              <span>At least one class starts at or after</span>
+            </label>
+            <p class="filter-note">E-learning class slots also count.</p>
+            <label class="time-row">
+              Start time
+              <input id="start-time" name="startTime" type="time" value="18:00" />
+            </label>
+          </fieldset>
+
+          <fieldset class="taken-modules">
+            <legend>Modules I have taken</legend>
+            <div class="taken-module-list" id="taken-module-list">
+              <label class="taken-module-row">
+                <span class="sr-only">Completed module code</span>
+                <input
+                  name="takenModule"
+                  type="text"
+                  placeholder="CS1010"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <button id="add-taken-module" class="secondary-button" type="button">
+              + Add module
+            </button>
+          </fieldset>
+
+          <button id="search-filters" type="submit">Search</button>
+        </form>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="results-heading">
+            <div>
+              <h2>Matching classes</h2>
+              <p id="result-summary">Waiting for the dataset.</p>
+            </div>
+            <button id="reset-filters" type="button">Reset</button>
+          </div>
+
+          <ol class="results" id="results"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <li class="result-item">
+        <article>
+          <div class="result-title">
+            <div>
+              <p class="module-code"></p>
+              <h3 class="module-title"></h3>
+            </div>
+            <a class="module-link" target="_blank" rel="noreferrer">NUSMods</a>
+          </div>
+          <div class="meta-line">
+            <span class="faculty"></span>
+            <span class="credits"></span>
+            <span class="prereq-state"></span>
+          </div>
+          <div class="detail-grid">
+            <section>
+              <h4>Matched class slots</h4>
+              <ul class="slots"></ul>
+            </section>
+            <section>
+              <h4>Prerequisite</h4>
+              <p class="prerequisite"></p>
+            </section>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
